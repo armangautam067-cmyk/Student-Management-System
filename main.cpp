@@ -28,13 +28,21 @@ int askRoll() {
     cin >> roll;
     return roll;
 }
-
+float readMarks() {
+    float marks;
+    while (!(cin >> marks) || marks < 0 || marks > 100) {
+        cin.clear();
+        cin.ignore(1000, '\n');
+        cout << "Invalid. Enter marks from 0 to 100: ";
+    }
+    return marks;
+}
 void enterDetails(Student& s) {
     cin.ignore();
     cout << "Enter name: ";
     getline(cin, s.name);
     cout << "Enter marks: ";
-    cin >> s.marks;
+    s.marks = readMarks();
 }
 
 void addStudent() {
